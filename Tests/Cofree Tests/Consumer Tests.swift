@@ -1,4 +1,4 @@
-import Cofree_Macro
+import Cofree
 import Functor_Base_Macro
 import Testing
 

@@ -7,7 +7,7 @@ let package = Package(
     name: "cofree",
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
     products: [
-        .library(name: "Cofree Macro", targets: ["Cofree Macro"])
+        .library(name: "Cofree", targets: ["Cofree"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/algebra", branch: "main"),
@@ -15,29 +15,22 @@ let package = Package(
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "604.0.0"..<"605.0.0"),
     ],
     targets: [
-        .target(
-            name: "Cofree Macro Core",
+        .macro(
+            name: "Cofree Macro",
             dependencies: [
                 .product(name: "Type Algebra Syntax", package: "algebra"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-            ]
-        ),
-        .macro(
-            name: "Cofree Macro Plugin",
-            dependencies: [
-                .target(name: "Cofree Macro Core"),
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
             ]
         ),
-        .target(name: "Cofree Macro", dependencies: [.target(name: "Cofree Macro Plugin")]),
+        .target(name: "Cofree", dependencies: [.target(name: "Cofree Macro")]),
         .testTarget(
-            name: "Cofree Macro Tests",
+            name: "Cofree Tests",
             dependencies: [
                 .product(name: "Functor Base Macro", package: "functor"),
-                .target(name: "Cofree Macro"),
+                .target(name: "Cofree"),
             ]
         ),
     ],
