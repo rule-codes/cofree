@@ -1,6 +1,6 @@
 public import SwiftSyntax
 import SwiftSyntaxBuilder
-import Type_Algebra_Syntax
+import Algebra_Shape_Macro_Support
 
 public enum Derivation {}
 
@@ -16,19 +16,19 @@ extension Derivation {
     }
 
     private static func derive(_ declaration: EnumDeclSyntax) throws -> [DeclSyntax] {
-        let variable = Type.Variable("Recursion")
-        let layer = try Type.Syntax.Recursion.polynomial(of: declaration, variable: variable)
-        let carrier = try Type.Recursion.cofree(
+        let variable = Algebra.Shape.Variable("Recursion")
+        let layer = try Algebra.Shape.Syntax.Recursion.polynomial(of: declaration, variable: variable)
+        let carrier = try Algebra.Shape.Recursion.cofree(
             layer: layer.expression,
             variable: variable,
             observing: .atom(.init("Value"))
         )
 
-        let representation = Type.Syntax.Interpretation(
+        let representation = Algebra.Shape.Syntax.Interpretation(
             atoms: [.init("Value"): TypeSyntax(stringLiteral: "Value")],
             representations: [layer.expression: TypeSyntax(stringLiteral: "Base<Cofree<Value>>")]
         )
-        let access = Type.Syntax.Recursion.access(of: declaration)
+        let access = Algebra.Shape.Syntax.Recursion.access(of: declaration)
 
         return [
             """
