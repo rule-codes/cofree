@@ -1,6 +1,6 @@
 # cofree
 
-Use this package when every layer of a recursive enum needs an annotation of its own, for example to keep the result computed for each subtree. Attach `@Cofree` to the enum to get a nested `Cofree<Value>` that pairs a `Value` with one layer of the enum's `Base` functor whose recursive positions hold further `Cofree<Value>` nodes. For the dual, a structure built from layers of `Base` with pure values at the leaves, use `@Free` from swift-free instead.
+Use this package when every layer of a recursive enum needs an annotation of its own, for example to keep the result computed for each subtree. Attach `@Cofree` to the enum to get a nested `Cofree<Value>` that pairs a `Value` with one layer of the enum's `Base` functor whose recursive positions hold further `Cofree<Value>` nodes. For the dual, a structure built from layers of `Base` with pure values at the leaves, use `@Free` from free instead.
 
 ## Laws
 
