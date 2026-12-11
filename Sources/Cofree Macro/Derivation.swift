@@ -2,7 +2,7 @@ import Algebra_Shape_Macro_Support
 public import SwiftSyntax
 import SwiftSyntaxBuilder
 
-public enum Derivation {}
+@frozen public enum Derivation {}
 
 extension Derivation {
     public static func expansion(of declaration: EnumDeclSyntax) -> [DeclSyntax] {
@@ -16,7 +16,6 @@ extension Derivation {
     }
 
     private static func derive(_ declaration: EnumDeclSyntax) throws(Algebra.Shape.Failure) -> [DeclSyntax] {
-        // WHY: Algebra Shape Macro Support throws untyped; it throws only Algebra.Shape.Failure.
         do {
             let variable = Algebra.Shape.Variable("Recursion")
             let layer = try Algebra.Shape.Syntax.Recursion.polynomial(of: declaration, variable: variable)
@@ -45,7 +44,6 @@ extension Derivation {
                         case .cofree(let value, let layer): return .cofree(transform(value), layer.map { $0.map(transform) })
                         }
                     }
-                    /// Finite eager extension; this does not promise productive infinite corecursion.
                     \(raw: access)func extend<Mapped>(_ transform: (Cofree<Value>) -> Mapped) -> Cofree<Mapped> {
                         switch self {
                         case .cofree(_, let layer): return .cofree(transform(self), layer.map { $0.extend(transform) })
