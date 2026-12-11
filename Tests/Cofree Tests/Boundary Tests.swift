@@ -48,3 +48,59 @@ extension `Boundary Tests` {
         }
     }
 }
+
+extension `Boundary Tests` {
+    @Suite
+    struct `Cofree traversal` {
+        fileprivate let two = Count.Cofree<Int>.cofree(
+            2,
+            .successor(.cofree(1, .successor(.cofree(0, .zero))))
+        )
+
+        @Test
+        func `map keeps the shape`() {
+            #expect(annotations(two.map { $0 }).count == annotations(two).count)
+            guard case .cofree(_, .zero) = Count.Cofree<Int>.cofree(7, .zero).map({ $0 + 1 }) else {
+                Issue.record("Expected the zero layer kept")
+                return
+            }
+        }
+
+        @Test
+        func `extend annotates each layer with the transform of the subtree rooted there`() {
+            #expect(annotations(two.extend { annotations($0).reduce(0, +) }) == [3, 1, 0])
+            #expect(annotations(two.extend { annotations($0).count }) == [3, 2, 1])
+        }
+
+        @Test
+        func `map, extend and duplicate traverse the whole structure at once`() {
+            var mapped = 0
+            _ = two.map { value -> Int in
+                mapped += 1
+                return value
+            }
+            #expect(mapped == 3)
+
+            var extended = 0
+            _ = two.extend { tree -> Int in
+                extended += 1
+                return tree.extract
+            }
+            #expect(extended == 3)
+
+            #expect(annotations(two.duplicate().map { annotations($0).count }) == [3, 2, 1])
+        }
+
+        @Test
+        func `Nothing is cached between two traversals`() {
+            var calls = 0
+            let transform = { (value: Int) -> Int in
+                calls += 1
+                return value
+            }
+            _ = two.map(transform)
+            _ = two.map(transform)
+            #expect(calls == 6)
+        }
+    }
+}

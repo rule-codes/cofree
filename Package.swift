@@ -31,6 +31,9 @@ let package = Package(
             dependencies: [
                 .product(name: "Functor Base Macro", package: "functor"),
                 .target(name: "Cofree"),
+                .target(name: "Cofree Macro"),
+                .product(name: "SwiftParser", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacroExpansion", package: "swift-syntax"),
             ]
         ),
     ],
