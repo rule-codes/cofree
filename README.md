@@ -4,6 +4,13 @@ Use this package when every layer of a recursive enum needs an annotation of its
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/cofree", branch: "main")`
+- `.product(name: "Cofree", package: "cofree")`
+
 ## Products
 
 - `Cofree` (library)
